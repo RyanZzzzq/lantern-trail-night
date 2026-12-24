@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a1429">
-  <meta name="lantern-release" content="2.0">
+  <meta name="lantern-release" content="2.1">
   <meta name="description" content="穿过像素森林的怪潮，点亮三座灯塔。只需控制移动，提灯会自动迎敌。">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="提灯夜行">
@@ -76,6 +76,7 @@ h1{position:relative;font-weight:900;font-size:1em;line-height:1.26;margin:0;let
 #xp.ready{background:#abffde;box-shadow:0 0 8px #41dbb8}
 #xpBank{font-size:12px;color:#92f7dc;white-space:nowrap}
 #guidance[data-tone=pact]{color:#f0d6ff;border-color:#ac68e8}
+#guidance[data-tone=tower]{color:#b7f8ff;border-color:#579fae}
 #pact{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px 4px}
 #pact button{display:grid;grid-template-columns:32px 1fr;text-align:left;background:#1a2f4a;border:1px solid #51698b;border-radius:6px;padding:9px;gap:3px 9px}
 #pact button:hover{border-color:var(--gold)}
@@ -364,6 +365,10 @@ dialog.choosing{width:min(466px,95vw)}
 }
 .rank-message,.rank-status{font-size:13px;line-height:1.6;color:#a7f1e1}
 .rank-message{margin-top:10px}
+.rank-pending{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rank-pending p{flex:1;min-width:105px}
+#rankDialog .rank-pending button:first-of-type{color:#ffe293;border:1px solid #7c704d;border-radius:4px}
+.rank-pending:empty{display:none}
 .rank-status{padding:10px var(--gutter);color:#d5e0f1}
 .rank-status button{flex:none}
 .rank-stats{padding:12px var(--gutter);font-size:13px;color:var(--mist)}
@@ -406,6 +411,7 @@ dialog.choosing{width:min(466px,95vw)}
 }
 
 </style>
+  
   
   
   
@@ -487,10 +493,13 @@ dialog.choosing{width:min(466px,95vw)}
         <p><b>自动攻击</b>　火种能穿透敌人，交替发出扇形散射，每 8 轮向四周齐射。怪潮会越来越密，留意两侧的包夹。</p>
         <p><b>自动护灯</b>　危险接近时震击周围敌人并短暂无敌。冷却期间注意走位。</p>
         <p><b>躲避</b>　青色菱形是经验，带尾迹的红弹会造成伤害。久留原地会引来落雷，看到红圈赶快移出。护灯挡不住这种落雷。</p>
-        <p><b>无尽模式</b>　通关后选择继续，每座灯塔会提供一种加成。蓝色减伤 35%，橙色攻速提高 35%，绿色每秒回复 4 点生命。离开光圈即失效。</p>
+        <p><b>回血</b>　小怪有 1.5% 概率掉落绿色血包，掉落后冷却 4 秒。首领必掉。受伤后靠近可恢复 12% 最大生命，满血时保留，14 秒后消失。</p>
+        <p><b>无尽守塔</b>　靠近雷塔、焰塔或霜塔，在圈内累计 3 秒即占领。它们会帮你攻击，也会被近战怪打坏。在塔旁守满 12 秒，获得 300 分和 30 点生命。每次出现新据点，最多保留两座协战塔。</p>
+        <p><b>灯塔加成</b>　进入无尽后，橙塔攻速提高 35%，绿塔每秒回复 4 点生命，蓝塔抵消护甲减伤后剩余伤害的 20%。离圈即失效。护甲越高每点收益越低，护甲减伤最高接近 50%，含蓝塔最高接近 60%。</p>
         <div id="guide"></div>
-        <p><b>借火契约 · 可选</b>　开局右下方的紫色祭坛，圈内停留 1.5 秒接约。自由移动撑过 12 秒围攻，任选一件未满级武器。无尽模式每再击败三位首领，可再次挑战。</p>
-        <p>击败首领，额外选一件武器或遗物。集齐同系的两件武器，二者伤害提高 35%。两件都升到 Lv.2，保留原攻击并自动解锁进化招式。</p>
+        <p><b>借火契约 · 可选</b>　开局右下方的紫色祭坛，圈内停留 1.5 秒接约。撑过 12 秒，任选一件未满级武器。若挑战中全部升满，改为增加 30 点生命和上限。无尽模式仍有武器可升时，每再击败三位首领可再次挑战。</p>
+        <p><b>武器等级</b>　每把最高 10 级。每过 14 秒战斗时间，已装备武器自动升 1 级。击败首领或完成契约后，重复选择同一武器可再升 2 级。</p>
+        <p><b>两件套</b>　集齐同系两件武器，双方增伤 65%。两把都到 2 级解锁共鸣招式，都到 10 级触发终极进化。首领专属遗物首次获得还会附加常驻能力。</p>
         <details id="catalog"><summary>武器与遗物图鉴</summary><div id="gallery"></div></details>
         <p>拾取青色晶石升级。经验条右侧的「已攒」是待领的祝福次数，条内继续累积下一段经验。两次祝福至少相隔 13 秒。选取任意祝福回复 20 点生命，品质越高，增幅越大。</p>
         <div id="odds"></div>
@@ -758,54 +767,158 @@ const LanternWeapons = (() => {
     out.getContext('2d').drawImage(art, Math.floor((20-art.width)/2),Math.floor((20-art.height)/2));
     return out;
   }
-  const hues={mist:'#84fc89',venom:'#d7ff78',fang:'#9dfa43',miasma:'#a7ff47',phoenix:'#ff982b',
-    tail:'#ff7346',blizzard:'#8bfbff',thunder:'#cd90ff',evolve:'#ffe988'};
-  function drawEffect(c,e) {
-    const color=hues[e.kind];
-    if(!color)return false;
-    c.save();
-    c.translate(e.x,e.y);
-    const t=1-e.life;
-    c.globalAlpha=Math.min(1,2*e.life);
-    c.strokeStyle=color;
-    if(e.x2!=null){
-      const dx=e.x2-e.x,dy=e.y2-e.y,dist=Math.hypot(dx,dy);
-      c.rotate(Math.atan2(dy,dx));
-      c.beginPath();c.moveTo(0,0);
-      if(e.kind==='thunder'){
-        for(let i=1;i<6;i++)c.lineTo(dist*i/6,(i%2?1:-1)*(4+t*9));
+  const hues={
+    arc:'#ffda79',return:'#a4fcff',frost:'#72e3ff',bolt:'#b993ff',ray:'#4ae4ff',
+    meteor:'#ff9135',mist:'#64e587',venom:'#deff68',ward:'#6affcd',
+    horn:'#ff7449',tide:'#49cfff',storm:'#dd86ff',plume:'#ffdb64',fang:'#a8fa38',tail:'#ff642d',
+    blizzard:'#63efff',thunder:'#c271ff',phoenix:'#ff6b32',miasma:'#91fa35',
+    avalanche:'#8be9ff',fulminate:'#d89dff',sunfall:'#ffab24',viper:'#adff3c',evolve:'#ffec80'
+  };
+  const tau=Math.PI*2;
+  // Small pixel trails stay inexpensive even on a full fan of projectiles.
+  function drawShot(c,s,stage){
+    const x=Math.round(s.x), y=Math.round(s.y);
+    c.fillStyle=stage>1?'#ff46379f':'#ff803892';
+    for(let i=2+stage;i>0;i--){
+      const size=7-i;
+      c.fillRect(Math.round(x-i*s.vx*.011-size/2),Math.round(y-i*s.vy*.011-size/2),size,size);
+    }
+    if(stage>0){
+      c.fillStyle=stage===3?'#ff50a599':'#ff732c94';
+      c.fillRect(x-6,y-6,12,12);
+    }
+    c.fillStyle='#ffac36';c.fillRect(x-4,y-4,8,8);
+    c.fillStyle=stage>1?'#ffffff':'#ffffaf';
+    c.fillRect(x-2-stage,y-2,5+2*stage,5);
+    if(stage>1)c.fillRect(x-1,y-5,3,11);
+  }
+  function stroke(c,color,width){
+    c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  function sparkle(c,x,y,r,color){
+    c.fillStyle=color;
+    c.fillRect(x-r,y-2,2*r,4);c.fillRect(x-2,y-r,4,2*r);
+    c.fillStyle='#fffce6';c.fillRect(x-2,y-2,4,4);
+  }
+  // Two strokes share one jagged path. Branches open as the discharge fades.
+  function lightning(c,length,color,t,power){
+    const amplitude=Math.min(length*.13,(power?14:8)*(1+t));
+    c.beginPath();c.moveTo(0,0);
+    for(let i=1;i<6;i++){
+      const x=length*i/6, y=(i%2?1:-1)*amplitude*(.58+.42*Math.sin(15*t+i));
+      c.lineTo(x,y);
+      if(power&&i===3){
+        c.lineTo(x+9,y+14);c.lineTo(x+4,y+14);c.lineTo(x+22,y+36);c.moveTo(x,y);
       }
-      c.lineTo(dist,0);
-      c.lineWidth=e.kind==='tail'?20:7;
-      c.strokeStyle=color+'50';c.stroke();
-      c.lineWidth=3;c.strokeStyle=color;c.stroke();
-      c.fillStyle='#ffffcc';c.fillRect(dist-4,-3,8,6);
-    }else{
-      const r=e.r*(.62+.38*Math.sqrt(t));
-      const gold=e.kind==='evolve', frost=e.kind==='blizzard', fire=e.kind==='phoenix';
-      c.beginPath();c.arc(0,0,r,0,Math.PI*2);
-      c.fillStyle=color+'1f';c.fill();
-      c.lineWidth=gold?4:2;c.stroke();
-      const n=gold?8:frost?12:16;
-      c.rotate(t*(frost?1.5:.45));
-      for(let i=0;i<n;i++){
-        c.rotate(Math.PI*2/n);
-        c.fillStyle=color;
-        if(fire||gold||frost){
-          c.fillRect(r-5,-2,14,4);
-          c.fillRect(r-1,-6,5,12);
-          c.fillStyle='#fff9d8';c.fillRect(r,-2,3,4);
-          if(frost)c.fillRect(r-3,5,3,14);
+    }
+    c.lineTo(length,0);stroke(c,color+'56',power?13:7);stroke(c,color,power?6:4);stroke(c,'#fffaff',2);
+    sparkle(c,length,0,power?10:6,color);
+  }
+  function lance(c,e,color,t){
+    const dx=e.x2-e.x, dy=e.y2-e.y, length=Math.hypot(dx,dy);
+    c.rotate(Math.atan2(dy,dx));
+    if(e.kind==='thunder'||e.kind==='bolt'){
+      lightning(c,length,color,t,e.kind==='thunder'||e.paired);
+      return;
+    }
+    const tail=e.kind==='tail', plume=e.kind==='plume';
+    const breadth=tail?11:plume?5:e.r;
+    c.fillStyle=color+'44';c.fillRect(0,-breadth,length,breadth*2);
+    c.fillStyle=color;c.fillRect(0,-2,length,4);
+    c.fillStyle='#fffce0';c.fillRect(0,-1,length,2);
+    for(let i=0;i<(tail?5:2);i++){
+      const x=length*((t+i*.4)%1);
+      c.fillStyle=color;c.fillRect(x-11,-4,14,8);
+      c.fillStyle='#ffffce';c.fillRect(x-8,-2,17,4);
+      if(tail||plume){
+        c.fillStyle=plume?'#ffefa2':'#ffb93a';
+        c.fillRect(x-15,-7,8,4);c.fillRect(x-15,3,8,4);
+      }
+    }
+    sparkle(c,length,0,6,color);
+  }
+  function wheel(c,kind,r,color,t,paired){
+    const ice=kind==='frost'||kind==='blizzard'||kind==='avalanche';
+    const slash=kind==='arc'||kind==='return';
+    const poison=kind==='mist'||kind==='miasma'||kind==='fang'||kind==='viper';
+    const fire=kind==='meteor'||kind==='phoenix'||kind==='sunfall';
+    const n=kind==='avalanche'||kind==='viper'?12:slash?3:8;
+    const spin=kind==='return'?-4:slash?4:ice?1.2:.62;
+    c.rotate(t*spin);
+    c.beginPath();c.arc(0,0,r,0,tau);
+    stroke(c,color+'46',slash?12:8);stroke(c,color,2);
+    for(let i=0;i<n;i++){
+      c.rotate(tau/n);
+      if(slash||kind==='tide'){
+        // A tapered blade and a shorter inner reflection.
+        c.beginPath();c.arc(0,0,r,-4.8/n,0);c.arc(0,0,r-(paired?16:9),0,-4.8/n,true);
+        c.fillStyle=color+'bd';c.fill();
+        c.beginPath();c.arc(0,0,r,-3/n,0);stroke(c,'#fffef2',3);
+        if(paired||kind==='tide'){
+          c.beginPath();c.arc(0,0,r*.76,-2/n,.4/n);stroke(c,color,3);
+          sparkle(c,r,0,6,color);
+        }
+      }else if(ice||kind==='horn'){
+        const tip=kind==='avalanche'?51:kind==='blizzard'?38:26;
+        c.fillStyle=color+'aa';c.fillRect(r-tip+7,-6,tip-6,12);
+        c.fillStyle=color;c.fillRect(r-tip,-3,tip+9,6);
+        c.fillStyle='#edffff';c.fillRect(r-tip+5,-2,tip,3);
+        if(ice){
+          c.fillStyle='#c1faff';c.fillRect(r-15,-9,4,18);
+          c.fillRect(r-19,-12,4,5);c.fillRect(r-19,7,4,5);
         }else{
-          const d=(i%3+1)*r/3;
-          c.fillRect(d-3,-3,7,7);
-          c.fillStyle='#efffa9';c.fillRect(d,-2,2,2);
+          c.fillStyle='#ffba4e';c.fillRect(r-39,-9,17,5);c.fillRect(r-53,-14,17,5);
+        }
+      }else if(poison){
+        const d=r*(.55+.24*Math.sin(5*t+i*2));
+        c.beginPath();c.arc(d,0,6+3*(i%3),0,tau);stroke(c,color+'c8',3);
+        c.fillStyle='#f3ffb7';c.fillRect(d-3,-5,4,4);c.fillRect(r,-2,5,5);
+        if(kind!=='mist'){
+          c.beginPath();c.arc(0,0,.93*r,-4/n,0);stroke(c,color+'97',6);
+        }
+      }else{
+        if(fire){
+          c.fillStyle='#ff492e';c.fillRect(r-24,-4,28,8);
+          c.fillStyle='#ffc844';c.fillRect(r-15,-3,21,6);
+        }
+        sparkle(c,r,0,kind==='evolve'?12:7,color);
+      }
+    }
+  }
+  function drawEffect(c,e,reduced=false){
+    const k=e.kind, color=hues[k];
+    if(!color)return false;
+    c.save();c.translate(e.x,e.y);
+    const t=reduced ? .48 : 1-e.life;
+    c.globalAlpha=Math.min(.94,1.65*e.life);
+    if(e.x2!=null)lance(c,e,color,t);
+    else{
+      const r=Math.max(24,e.r*(.42+.58*Math.sqrt(t)));
+      if(k==='fulminate'||k==='storm'){
+        c.save();c.translate(0,-175);c.rotate(Math.PI/2);
+        lightning(c,175,color,t,true);c.restore();
+      }
+      if(k==='meteor'||k==='phoenix'||k==='sunfall'){
+        const height=Math.round(148*(1-t));
+        c.fillStyle='#ff502c8a';c.fillRect(-9,-height,18,height);
+        c.fillStyle='#ffed90';c.fillRect(-3,-height,6,height);
+        if(k!=='meteor'){
+          for(const side of [-1,1]){
+            for(let i=0;i<5;i++){
+              const x=side*(9+i*9),y=-(t*30+i*i*1.7);
+              c.fillStyle='#ff6229';c.fillRect(x-6,y,12,26-i*2);
+              c.fillStyle='#ffe263';c.fillRect(x-4,y+3,8,12-i);
+            }
+          }
+          sparkle(c,0,-t*30,13,'#ffb431');
         }
       }
-      if(fire){
-        c.fillStyle='#ff623696';c.fillRect(-9,-145,18,145);
-        c.fillStyle='#fff5a7';c.fillRect(-3,-144,6,144);
+      if(k==='avalanche'||k==='fulminate'||k==='sunfall'||k==='viper'||k==='evolve'){
+        c.beginPath();c.arc(0,0,r*.46,0,tau);stroke(c,color+'8a',5);
+        c.drawImage(LanternWeapons[e.skill||({avalanche:'blizzard',fulminate:'thunder',sunfall:'phoenix',viper:'miasma'})[k]||'flame'],
+          -19,-48-28*t,38,38);
       }
+      wheel(c,k,r,color,t,e.paired);
     }
     c.restore();
     return true;
@@ -824,7 +937,7 @@ const LanternWeapons = (() => {
     c.restore();
   }
   return {
-    drawEffect,drawStatus,
+    drawEffect,drawStatus,drawShot,
     venom:icon([
       '              ###',
       '             #lz#',
@@ -1602,13 +1715,17 @@ class LanternBosses {
     const { arsenal, damage, interval, crit = 0 } = this.world;
     // Only the first fire seed always aims at the boss. Other weapons hit intermittently.
     let output = (arsenal ? arsenal.damage('flame') : damage) / interval;
+    let extra = 0;
     if (arsenal) {
       for (const card of arsenal.inventory()) {
         if (card.type === 'weapon' && card.id !== 'flame') output += arsenal.damage(card.id) * 0.6;
+        if (card.type === 'evolution' || card.source) extra += card.damage / (card.interval || this.world.dashDelay || 3);
       }
     }
     const growth = Math.max(0, output * (1 + crit / 100) - this.baseDps);
-    return 490 + Math.min(650, this.defeated * 95) + Math.round(growth * 5.3);
+    const late = this.world.endless ? Math.min(1, Math.max(0, (this.world.time-80)/90)) : 0;
+    const base = 490 + Math.min(650, this.defeated * 95) + Math.round(growth * 5.3);
+    return base + Math.round(late * (base*.16 + Math.min(base*.69,extra*3.4)));
   }
 
   spawn() {
@@ -1795,6 +1912,14 @@ if (typeof module !== 'undefined') module.exports = LanternBosses;
 'use strict';
 
 const maxBoltHits = 6;
+const weaponCap = 10;
+const masterySeconds = 14;
+const synergies = {
+  流火: '火种附带灼烧，落霞印爆炸半径扩大至 106',
+  风雷: '闪电最多连击 10 人，光箭分成三束',
+  寒月: '环斩半径增至 145，冰环增至 194，0.28 秒后追加半径 204 的回斩',
+  碧毒: '毒针同时锁定 5 人，毒伤最多叠 5 层'
+};
 const weapons = {
   arc:    ['弦月刀', '寒月', '环斩身边敌人', .8, 1.2],
   frost:  ['白露扇', '寒月', '冰环震退小怪', 1.6, 1],
@@ -1806,29 +1931,41 @@ const weapons = {
   mist:   ['百草炉', '碧毒', '身边释放一圈毒雾', 1.7, 1.25]
 };
 const evolutions = {
-  blizzard: { pair: ['arc','frost'], title: '霜月轮', action: '半径 198 的霜轮击退小怪', interval: 2.2, power: 3.2 },
-  thunder: { pair: ['bolt','ray'], title: '天雷阵', action: '雷霆弹射 12 个目标，逐跳增伤', interval: 1.8, power: 2.2 },
-  phoenix: { pair: ['flame','meteor'], title: '焚天雨', action: '锁定 3 个敌人，落火引燃周围', interval: 2.4, power: 2.4 },
-  miasma: { pair: ['venom','mist'], title: '万毒潮', action: '大范围施毒，对中毒目标伤害翻倍', interval: 2.6, power: 2.5 }
+  blizzard: { pair: ['arc','frost'], title: '霜月轮', action: '半径 198 的霜轮击退小怪', interval: 1.65, power: 4.6,
+    finale:'追击一道半径 285 的冰川震波', radius:285, effect:'avalanche' },
+  thunder: { pair: ['bolt','ray'], title: '天雷阵', action: '雷霆弹射 16 个目标，逐跳增伤', interval: 1.35, power: 4.2,
+    finale:'末跳引爆半径 128 的雷暴', radius:128, effect:'fulminate' },
+  phoenix: { pair: ['flame','meteor'], title: '焚天雨', action: '锁定 5 个敌人，落火引燃周围', interval: 1.75, power: 4,
+    finale:'首个落点再引爆半径 160 的烈日', radius:160, effect:'sunfall' },
+  miasma: { pair: ['venom','mist'], title: '万毒潮', action: '大范围施毒，对中毒目标伤害翻倍', interval: 1.8, power: 4.5,
+    finale:'追加半径 288 的毒浪并再次叠毒', radius:288, effect:'viper' }
+};
+const pairedMoves = {
+  bolt:'闪电最多击中 10 个敌人', ray:'三束光箭贯穿敌人', venom:'毒针刺向最近的 5 名敌人',
+  flame:'火种附加灼烧', frost:'冰环震退并追加回斩'
+};
+const burning = '每 0.5 秒灼烧一次，共 3 次，每次为面板伤害的 20%。保留较强的灼烧。';
+const poison = paired => '每 0.5 秒附加 18% 毒伤，共 6 次，最多 ' + (paired ? 5 : 3) + ' 层，再次施毒刷新时间。';
+const weaponRules = {
+  flame: paired => '射程 280，主弹额外穿透 1 次。每 2 轮扇射，每 8 轮环射。' + (paired ? burning : ''),
+  meteor: paired => '锁定 310 内最近敌人，轰击半径 ' + (paired ? 106 : 80) + '。' + burning,
+  arc: paired => '斩击半径 ' + (paired ? 145 : 100) + ' 内所有敌人，每次释放只命中同一敌人一次。',
+  frost: paired => '寒气覆盖半径 ' + (paired ? 194 : 158) + '，普通怪物被推开 54，首领只受伤害。',
+  bolt: paired => '首次索敌距离 310，单次跳跃最多 144，最多击中 ' + (paired ? 10 : maxBoltHits) + ' 个不同目标。',
+  ray: paired => '瞄准最近敌人，发射' + (paired ? '三束' : '一束') + '长 450、宽 22 的光箭。每个目标最多命中一次。',
+  venom: paired => '射程 310，锁定最近的 ' + (paired ? 5 : 3) + ' 人。' + poison(paired),
+  mist: paired => '毒雾半径 148。' + poison(paired)
 };
 const mechanics = {
-  flame: '射程 280，主弹额外穿透 1 次。每 2 轮扇射，每 8 轮环射。',
-  meteor: '锁定 310 内最近敌人，轰击半径 80。每 0.5 秒灼烧一次，共 3 次，每次为命中面板的 20%。',
-  arc: '斩击半径 100 内所有敌人，每次释放只命中同一敌人一次。',
-  frost: '寒气覆盖半径 158，普通怪物被推开 54，首领只受伤害。',
-  bolt: '首次索敌距离 310，单次跳跃最多 144。不会重复命中。',
-  ray: '以最近敌人为方向，沿长 450、宽 22 的直线贯穿所有目标。',
-  venom: '射程 310。每 0.5 秒毒伤 1 次，共 6 次，每层伤害为面板 18%，最多 3 层。',
-  mist: '毒雾半径 148。每 0.5 秒造成 18% 毒伤，共 6 次。最多 3 层，再次施毒刷新时间。',
   blizzard: '半径 198，击退普通敌人 96。首领只受伤害。',
-  thunder: '首击范围 310，随后每跳最多 144，最多命中 12 个不同目标。每跳多造成首击 10% 的伤害。',
-  phoenix: '锁定 350 内最近的 3 名敌人，各轰击半径 72。重叠区域可多次命中，灼烧每 0.5 秒附加 20% 伤害，共 3 次。',
+  thunder: '首击范围 310，随后每跳最多 144，最多命中 16 个不同目标。每跳多造成首击 10% 的伤害。',
+  phoenix: '锁定 350 内最近的 5 名敌人，各轰击半径 92。重叠区域可多次命中，灼烧每 0.5 秒附加 20% 伤害，共 3 次。',
   miasma: '对半径 230 内的中毒者造成双倍直接伤害。所有目标叠 1 层毒，每 0.5 秒造成 18% 毒伤，共 6 次。',
-  horn: '自动护灯时额外震击半径 128 内所有敌人，随护灯一起冷却。',
-  tide: '以自己为中心冲击半径 180 的区域，命中全部敌人。',
-  storm: '瞄准 340 内当前生命最高的敌人，雷击半径 52。',
-  plume: '朝最近敌人释放约 60° 扇形羽刃，射程 310，每名敌人最多命中一次。',
-  fang: '瞄准 310 内最近的敌人，溅射半径 96。每 0.5 秒附加 18% 毒伤，共 6 次，最多 3 层。',
+  horn: '自动护灯时额外震击半径 178 内所有敌人，随护灯一起冷却。',
+  tide: '以自己为中心冲击半径 218 的区域，命中全部敌人。',
+  storm: '瞄准 340 内当前生命最高的敌人，雷击半径 92。',
+  plume: '朝最近敌人释放约 92° 扇形羽刃，射程 344，每名敌人最多命中一次。',
+  fang: '瞄准 310 内最近的敌人，溅射半径 115。',
   tail: '射程 310，相邻火线夹角 45°，下轮旋转 22.5°。每 0.5 秒附加 20% 灼烧伤害，共 3 次。'
 };
 const relics = {
@@ -1841,12 +1978,20 @@ const relics = {
   spark: ['长烬符', '每次命中额外造成']
 };
 const signature = {
-  horn:  { kind: 3, source: '赤角山君', title: '赤角', action: '护灯时震击周围敌人', power: 2.2 },
-  tide:  { kind: 4, source: '青灯水母', title: '潮心', action: '潮汐环爆', power: 1.5, interval: 2.6 },
-  storm: { kind: 5, source: '雷纹鬼面', title: '霆面', action: '落雷轰击强敌', power: 2, interval: 2.8 },
-  plume: { kind: 6, source: '金羽夜枭', title: '金翎', action: '扇形羽刃', power: 1.3, interval: 2 },
-  fang: { kind: 7, source: '碧鳞蛇王', title: '碧鳞毒牙', action: '毒液溅射并叠毒', power: 1.45, interval: 1.8 },
-  tail: { kind: 8, source: '玄焰狐仙', title: '玄焰尾', action: '交错发射八道火线', power: 1.7, interval: 2.1 }
+  horn:  { kind: 3, source: '赤角山君', title: '赤角', action: '护灯时震击周围敌人', power: 7 },
+  tide:  { kind: 4, source: '青灯水母', title: '潮心', action: '潮汐环爆', power: 4, interval: 1.85 },
+  storm: { kind: 5, source: '雷纹鬼面', title: '霆面', action: '落雷轰击强敌', power: 6, interval: 1.65 },
+  plume: { kind: 6, source: '金羽夜枭', title: '金翎', action: '扇形羽刃', power: 3.5, interval: 1.15 },
+  fang: { kind: 7, source: '碧鳞蛇王', title: '碧鳞毒牙', action: '毒液溅射并叠毒', power: 3.25, interval: 1.3 },
+  tail: { kind: 8, source: '玄焰狐仙', title: '玄焰尾', action: '交错发射八道火线', power: 4, interval: 1.36 }
+};
+const passives = {
+  horn: '生命上限和当前生命 +45',
+  tide: '拾取范围 +110，经验加成 +25%',
+  storm: '对满血敌人的伤害 +35%',
+  plume: '移速 +28，火种穿透 +1',
+  fang: '对中毒敌人的伤害 +35%',
+  tail: '每轮主弹 +1 枚'
 };
 const partners = {};
 for (const id of Object.keys(weapons)) {
@@ -1858,6 +2003,8 @@ class LanternArsenal {
     this.world = world;
     this.levels = new Map([['flame', 1]]);
     this.effects = [];
+    this.echoes = [];
+    this.mastery = 0;
     this.ticking = false;
     this.strikes = 0;
     this.kills = 0;
@@ -1871,14 +2018,21 @@ class LanternArsenal {
       .flatMap(group => Object.keys(group).map(id => this.card(id, this.levels.get(id) || 1)));
   }
 
-  card(id, level = 1) {
+  nextLevel(id) {
+    const level = this.levels.get(id) || 0;
+    return level && weapons[id] ? Math.min(weaponCap, level + 2) : level + 1;
+  }
+
+  card(id, level = this.levels.get(id) || 1) {
     if (evolutions[id]) {
-      const { title, action, pair, interval } = evolutions[id];
-      const family = weapons[pair[0]][1], damage = this.damage(id);
+      const { title, action, pair, interval, finale } = evolutions[id];
+      const family = weapons[pair[0]][1], damage = this.damage(id, level);
       const recipe = pair.map(key => weapons[key][0]).join(' ＋ ');
-      return { id, title, family, damage, interval, level: 1, maxLevel: 1, type: 'evolution', tag: family + ' · 进化',
-        desc: action, details: [recipe + ' 均升至 Lv.2 后自动解锁，原有攻击保留。',
-          '每 ' + interval + ' 秒发动，单次基础伤害 ' + damage + '。', mechanics[id]] };
+      const ultimate = level === 2;
+      return { id, title, family, damage, interval, level, ultimate, maxLevel: 2, type: 'evolution', tag: family + (ultimate ? ' · 终极进化' : ' · 共鸣'),
+        desc: ultimate ? action + '，' + finale : action, details: [recipe + ' 均达到 2 级后共鸣，均达到 10 级后终极进化，原有攻击保留。',
+          '每 ' + interval + ' 秒发动，单次基础伤害 ' + damage + '。', mechanics[id],
+          '终极进化使共鸣招式伤害 +75%，0.32 秒后' + finale + '。'] };
     }
     if (weapons[id]) {
       const [title, family, action, delay] = weapons[id];
@@ -1886,27 +2040,37 @@ class LanternArsenal {
       const evolution = Object.keys(evolutions).find(k => evolutions[k].pair.includes(id));
       const damage = this.damage(id, level);
       const interval = delay || this.world.interval || .25;
-      const evolves = level === 2 && this.levels.get(partner) === 2 && !this.levels.has(evolution);
-      const combo = this.levels.has(partner) ? family + ' +35%' : '搭配' + weapons[partner][0] + ' +35%';
-      const desc = action + ' · ' + damage + ' 伤害 · ' + (evolves ? '进化为' + evolutions[evolution].title : combo);
-      const details = [mechanics[id], '每 ' + Number(interval.toFixed(3)) + ' 秒发动，单次基础伤害 ' + damage + '。',
-        '与' + weapons[partner][0] + '同持时，双方伤害 +35%。Lv.2 额外提升自身基础伤害 40%。',
-        '两件均满级后追加「' + evolutions[evolution].title + '」' + evolutions[evolution].action + '。'];
+      const shared = Math.min(level, this.levels.get(partner) || 0);
+      const ultimate = shared === weaponCap;
+      const evolves = shared >= 2 && (this.levels.get(evolution) || 0) < (ultimate ? 2 : 1);
+      const paired = this.levels.has(partner);
+      const move = paired && pairedMoves[id] || action;
+      const combo = paired ? family + ' +65%' : '搭配' + weapons[partner][0] + ' +65%';
+      const desc = move + ' · ' + damage + ' 伤害 · ' + (evolves ? (ultimate ? '终极进化' : '共鸣') + evolutions[evolution].title : combo);
+      const details = [weaponRules[id](paired), '每 ' + Number(interval.toFixed(3)) + ' 秒发动，单次基础伤害 ' + damage + '。',
+        '与' + weapons[partner][0] + '同持时，双方伤害 +65%，' + synergies[family] + '。',
+        '每 14 秒所有武器升 1 级，重复选择升 2 级。2 级基础伤害 +40%，之后每级额外 +12.5%，上限 10 级。',
+        '双 2 级共鸣追加「' + evolutions[evolution].title + '」' + evolutions[evolution].action +
+          '。双 10 级终极进化，招式伤害 +75%，' + evolutions[evolution].finale + '。'];
       if (this.levels.has(id) && level > this.levels.get(id)) {
         details.unshift(title + '单次伤害 ' + this.damage(id) + ' → ' + damage + '。');
       } else if (!this.levels.has(id) && this.levels.has(partner)) {
         const after = this.damage(partner, this.levels.get(partner), true);
         details.unshift('立即激活' + family + '，' + weapons[partner][0] + '伤害 ' + this.damage(partner) + ' → ' + after + '。');
       }
-      return { id, level, title, family, desc, details, damage, interval, partner, evolution, evolves, maxLevel: 2,
-        type: 'weapon', tag: family + ' · Lv.' + level + '/2' };
+      return { id, level, title, family, desc, details, damage, interval, partner, evolution, evolves, ultimate, maxLevel: weaponCap,
+        type: 'weapon', tag: '武器 ' + level + ' 级 / 上限 10 级' };
     }
     if (signature[id]) {
       const {title, source, action, interval} = signature[id];
-      const tag = source + ' · Lv.' + level;
-      const desc = (interval ? '每 ' + interval + ' 秒' : '') + action + '，伤害 ' + this.damage(id, level);
-      return {id, level, title, source, tag, desc, type: 'relic', damage: this.damage(id, level),
-        interval: interval || 0, details: [desc, mechanics[id], '击败' + source + '后可选，重复获得使单次伤害 +6。']};
+      const tag = source + ' · 遗物 ' + level + ' 级';
+      const rule = mechanics[id] + (id === 'fang' ? poison(this.levels.has('venom') && this.levels.has('mist')) : '');
+      const passive = passives[id];
+      const skill = (interval ? '每 ' + interval + ' 秒' : '') + action + '，伤害 ' + this.damage(id, level);
+      const desc = skill + (level === 1 ? ' · ' + passive : '');
+      return {id, level, title, source, tag, desc, passive, type: 'relic', damage: this.damage(id, level),
+        interval: interval || 0, details: [skill, '首次获得后常驻 · ' + passive + '。', rule,
+          '击败' + source + '后可选，每次重复获得会增加初始招式伤害的 45%，常驻效果不叠加。']};
     }
     const [title, action] = relics[id];
     let desc = action;
@@ -1919,13 +2083,14 @@ class LanternArsenal {
   }
 
   offer(kind = this.world.bosses?.lastKind) {
-    const gear = Object.keys(weapons).filter(id => this.levels.get(id) !== 2);
+    const gear = Object.keys(weapons).filter(id => this.levels.get(id) !== weaponCap);
     const loot = Object.keys(relics).filter(id => !this.levels.has(id));
     const special = Object.keys(signature).find(id => signature[id].kind === kind);
     const draw = pool => pool[Math.floor(this.world.random() * pool.length)];
-    const paired = gear.filter(id => this.levels.has(partners[id]) && this.levels.has(id));
-    const missing = gear.filter(id => this.levels.has(partners[id]));
-    const guide = paired.length ? paired : missing.length && this.world.random() >= .4 ? missing : gear;
+    const paired = gear.filter(id => this.levels.has(partners[id]) && this.levels.get(id) === 1);
+    const missing = gear.filter(id => this.levels.has(partners[id]) && !this.levels.has(id));
+    const fresh = gear.filter(id => !this.levels.has(id));
+    const guide = paired.length ? paired : missing.length && this.world.random() >= .4 ? missing : fresh.length ? fresh : gear;
     const options = [];
     const pick = (...pools) => {
       for (const pool of [...pools, ['spark'], ['seal','moon']]) {
@@ -1938,7 +2103,7 @@ class LanternArsenal {
     else pick(loot);
     if (special && this.world.random() < .75) pick(loot, ['spark'], gear);
     else pick(gear, loot);
-    return options.map(id => this.card(id, (this.levels.get(id) || 0) + 1));
+    return options.map(id => this.card(id, this.nextLevel(id)));
   }
 
   inventory() {
@@ -1946,8 +2111,8 @@ class LanternArsenal {
     for (const {id, family} of cards.slice()) {
       const pair = partners[id];
       if (id < pair && this.levels.has(pair)) {
-        cards.push({id: 'set-' + id, type: 'set', title: family, family, tag: '套装 2/2',
-          desc: weapons[id][0] + '和' + weapons[pair][0] + '伤害 +35%'});
+        cards.push({id: 'set-' + id, type: 'set', title: family, family, tag: family + ' · 已集齐两件',
+          desc: weapons[id][0] + '和' + weapons[pair][0] + '伤害 +65% · ' + synergies[family]});
       }
     }
     return cards;
@@ -1956,23 +2121,42 @@ class LanternArsenal {
   choose(card) {
     const id = card?.id;
     if (![weapons, relics, signature].some(items => Object.hasOwn(items, id))) return;
-    if (weapons[id] && this.levels.get(id) === 2) return;
-    this.levels.set(id, (this.levels.get(id) || 0) + 1);
-    if (weapons[id] && this.levels.get(id) === 2 && this.levels.get(partners[id]) === 2) {
-      const key = this.card(id, 2).evolution;
-      this.levels.set(key, 1);
+    this.levels.set(id, this.nextLevel(id));
+    if (signature[id] && this.levels.get(id) === 1) {
+      const w = this.world;
+      if (id === 'horn') {
+        w.player.maxHp += 45;
+        w.player.hp += 45;
+      } else if (id === 'tide') {
+        w.magnet += 110;
+        w.exp += 25;
+      } else if (id === 'plume') {
+        w.speed += 28;
+        w.pierce++;
+      } else if (id === 'tail') w.multi++;
+    }
+    if (weapons[id]) this.unlockPairs();
+  }
+
+  unlockPairs() {
+    for (const [key, {pair, title}] of Object.entries(evolutions)) {
+      const shared = Math.min(...pair.map(id => this.levels.get(id) || 0));
+      const stage = shared === weaponCap ? 2 : shared >= 2 ? 1 : 0;
+      if (stage <= (this.levels.get(key) || 0)) continue;
+      this.levels.set(key, stage);
+      this.cooldowns[key] = 0;
       const p = this.world.player;
-      this.effect('evolve', p, 95);
-      this.world.emit?.('evolve', p.x, p.y, evolutions[key].title);
+      this.effect('evolve', p, stage === 2 ? 135 : 95, null, key);
+      this.world.emit?.('evolve', p.x, p.y, (stage === 2 ? '终极进化 · ' : '共鸣 · ') + title);
     }
   }
 
   damage(id, level = this.levels.get(id), paired = this.levels.has(partners[id])) {
-    if (evolutions[id]) return Math.round(this.world.damage * evolutions[id].power);
-    // Boss moves gain a small flat amount per copy, independent of crit and set ranks.
-    if (signature[id]) return Math.round(this.world.damage * signature[id].power) + 6 * (level - 1);
-    const bonus = paired ? 1.35 : 1;
-    const rank = 1 + .4 * (level - 1);
+    if (evolutions[id]) return Math.round(this.world.damage * evolutions[id].power * (level === 2 ? 1.75 : 1));
+    // Duplicate ranks scale with base power, but their permanent benefit only applies once.
+    if (signature[id]) return Math.round(this.world.damage * signature[id].power * (1 + .45 * (level - 1)));
+    const bonus = paired ? 1.65 : 1;
+    const rank = level === 1 ? 1 : 1.4 + .125 * (level - 2);
     return Math.round(this.world.damage * weapons[id][4] * rank * bonus);
   }
 
@@ -1981,6 +2165,8 @@ class LanternArsenal {
   }
 
   modifyDamage(e, damage) {
+    if (this.levels.has('storm') && e.hp === e.maxHp) damage *= 1.35;
+    if (this.levels.has('fang') && e.poison) damage *= 1.35;
     if (this.levels.has('moon') && e.hp <= .35 * e.maxHp) damage *= 1.5 + this.levels.get('moon') * .1;
     if (this.levels.has('seal') && e.kind >= 3) damage *= 1.2 + this.levels.get('seal') * .05;
     damage += (this.levels.get('spark') || 0) * 3;
@@ -1990,12 +2176,15 @@ class LanternArsenal {
 
   onHit(e, id) {
     if (this.ticking || e.hp <= 0) return;
-    if (id === 'meteor' || id === 'phoenix' || id === 'tail') {
-      e.burn = { wait: e.burn?.wait ?? .5, ticks: 3, layers: [{ id, damage: Math.round(this.damage(id) * .2) }] };
+    if (id === 'meteor' || id === 'phoenix' || id === 'tail' || (id === 'flame' && this.levels.has('meteor'))) {
+      const damage = Math.round(this.damage(id) * .2);
+      if (e.burn && e.burn.layers[0].damage > damage) return;
+      e.burn = { wait: e.burn?.wait ?? .5, ticks: 3, layers: [{ id, damage }] };
     } else if (id === 'venom' || id === 'mist' || id === 'miasma' || id === 'fang') {
       const poison = e.poison ??= { wait: .5, layers: [] };
       poison.ticks = 6;
-      if (poison.layers.length === 3) poison.layers.shift();
+      const limit = this.levels.has('venom') && this.levels.has('mist') ? 5 : 3;
+      if (poison.layers.length >= limit) poison.layers.shift();
       poison.layers.push({ id, damage: Math.round(this.damage(id) * .18) });
     }
   }
@@ -2016,7 +2205,7 @@ class LanternArsenal {
 
   onGuard() {
     const { player, bosses } = this.world;
-    if (this.levels.has('horn')) this.area('horn', player, 128, 'meteor');
+    if (this.levels.has('horn')) this.area('horn', player, 178);
     if (!this.levels.has('bell')) return;
     bosses.bullets.length = 0;
     player.inv = Math.max(player.inv, .8);
@@ -2040,11 +2229,29 @@ class LanternArsenal {
     return true;
   }
 
-  effect(kind, from, r, to) {
-    this.effects.push({kind, x: from.x, y: from.y, r, x2: to?.x, y2: to?.y, life: 1});
+  effect(kind, from, r, to, skill = kind) {
+    const paired = this.levels.has(partners[kind]) || kind === 'return';
+    const duration = kind === 'evolve' ? 1 : evolutions[skill] ? .52 : signature[kind] || paired ? .36 : .25;
+    if (this.effects.length >= 96) this.effects.shift();
+    this.effects.push({kind, skill, paired, duration, x: from.x, y: from.y, r, x2: to?.x, y2: to?.y, life: 1});
   }
 
   step(dt, attackDt = dt) {
+    this.mastery += dt;
+    while (this.mastery >= masterySeconds - 1e-9) {
+      this.mastery -= masterySeconds;
+      let advanced = false;
+      for (const [id, level] of this.levels) {
+        if (!weapons[id] || level === weaponCap) continue;
+        this.levels.set(id, level + 1);
+        advanced = true;
+      }
+      if (advanced) {
+        const p = this.world.player;
+        this.world.emit?.('mastery', p.x, p.y, '武器精通 +1');
+        this.unlockPairs();
+      }
+    }
     this.ticking = true;
     for (const e of this.world.enemies) {
       if (e.burn) this.tickStatus(e, 'burn', dt);
@@ -2053,7 +2260,12 @@ class LanternArsenal {
     this.ticking = false;
     this.healWait = Math.max(0, this.healWait - dt);
     this.shieldWait = Math.max(0, this.shieldWait - dt);
-    if (this.effects.length) this.effects = this.effects.filter(f => (f.life -= dt * 4) > 0);
+    if (this.effects.length) this.effects = this.effects.filter(f => (f.life -= dt / f.duration) > 0);
+    if (this.echoes.length) this.echoes = this.echoes.filter(burst => {
+      if ((burst.wait -= dt) > 1e-9) return true;
+      this.area(burst.id, burst.center, burst.radius, burst.effect);
+      return false;
+    });
     for (const id of this.levels.keys()) {
       const interval = weapons[id]?.[3] || signature[id]?.interval || evolutions[id]?.interval;
       if (!interval) continue;
@@ -2064,25 +2276,35 @@ class LanternArsenal {
     }
   }
 
+  followUp(id, center) {
+    if (this.levels.get(id) !== 2) return;
+    const {radius,effect} = evolutions[id];
+    this.echoes.push({wait:.32, id, center:{x:center.x,y:center.y}, radius, effect});
+  }
+
   attack(id) {
     const p = this.world.player;
     if (id === 'mist') return this.area(id, p, 148);
     if (id === 'venom') {
-      const targets = this.targets(p, 310, 3);
+      const targets = this.targets(p, 310, this.levels.has('mist') ? 5 : 3);
       for (const e of targets) {
         this.effect(id, p, 3, e);
         this.world.hit(e, this.damage(id), id);
       }
       return targets.length > 0;
     }
-    if (id === 'blizzard') return this.area(id, p, 198);
-    if (id === 'miasma') return this.area(id, p, 230);
+    if (id === 'blizzard' || id === 'miasma') {
+      const hit = this.area(id, p, id === 'blizzard' ? 198 : 230);
+      if (hit) this.followUp(id, p);
+      return hit;
+    }
     if (id === 'phoenix') {
-      const targets = this.targets(p, 350, 3);
-      for (const e of targets) this.area(id, e, 72);
+      const targets = this.targets(p, 350, 5);
+      for (const e of targets) this.area(id, e, 92);
+      if (targets.length) this.followUp(id, targets[0]);
       return targets.length > 0;
     }
-    if (id === 'tide') return this.area(id, p, 180, 'frost');
+    if (id === 'tide') return this.area(id, p, 218);
     if (id === 'storm') {
       let victim;
       for (const e of this.world.enemies) {
@@ -2090,14 +2312,20 @@ class LanternArsenal {
       }
       if (!victim) return false;
       this.effect('bolt', {x: victim.x, y: victim.y - 170}, 3, victim);
-      return this.area(id, victim, 52, 'meteor');
+      return this.area(id, victim, 92);
     }
-    if (id === 'arc' || id === 'frost') return this.area(id, p, id === 'arc' ? 100 : 158);
-    const reach = id === 'ray' ? 450 : 310;
+    if (id === 'arc') return this.area(id, p, this.levels.has('frost') ? 145 : 100);
+    if (id === 'frost') {
+      const paired = this.levels.has('arc');
+      const hit = this.area(id, p, paired ? 194 : 158);
+      if (hit && paired) this.echoes.push({wait:.28, id:'arc', center:p, radius:204, effect:'return'});
+      return hit;
+    }
+    const reach = id === 'ray' ? 450 : id === 'plume' ? 344 : 310;
     const target = this.nearest(p, reach);
     if (!target) return false;
-    if (id === 'meteor') return this.area(id, target, 80);
-    if (id === 'fang') return this.area(id, target, 96);
+    if (id === 'meteor') return this.area(id, target, this.levels.has('flame') ? 106 : 80);
+    if (id === 'fang') return this.area(id, target, 115);
     const damage = this.damage(id);
     if (id === 'tail') {
       const offset = this.flamePhase || 0;
@@ -2120,15 +2348,20 @@ class LanternArsenal {
       const a = Math.atan2(target.y - p.y, target.x - p.x);
       const ux = Math.cos(a), uy = Math.sin(a);
       const fan = id === 'plume', radius = fan ? 5 : 11;
-      for (const offset of fan ? [-.52, -.26, 0, .26, .52] : [0]) {
-        this.effect('ray', p, radius, {x: p.x + reach * Math.cos(a + offset), y: p.y + reach * Math.sin(a + offset)});
+      const offsets = fan ? [-.8, -.53, -.26, 0, .26, .53, .8] : this.levels.has('bolt') ? [-.24,0,.24] : [0];
+      const lines = offsets.map(angle => [Math.cos(a + angle), Math.sin(a + angle)]);
+      for (const [x,y] of lines) {
+        this.effect(id, p, radius, {x: p.x + reach * x, y: p.y + reach * y});
       }
       for (const e of this.world.enemies) {
+        if (e.hp <= 0) continue;
         const dx = e.x - p.x, dy = e.y - p.y;
         const along = dx * ux + dy * uy;
-        if (e.hp <= 0 || along < 0 || along > reach) continue;
-        const inside = fan ? Math.hypot(dx, dy) <= reach && Math.abs(dx * uy - dy * ux) <= along * Math.tan(.52)
-          : Math.abs(dx * uy - dy * ux) <= e.r + radius + 1e-9;
+        const inside = fan ? along >= 0 && Math.hypot(dx, dy) <= reach && Math.abs(dx * uy - dy * ux) <= along * Math.tan(.8)
+          : lines.some(([x,y]) => {
+              const d = dx * x + dy * y;
+              return d >= 0 && d <= reach && Math.abs(dx * y - dy * x) <= e.r + radius + 1e-9;
+            });
         if (inside) this.world.hit(e, damage, id);
       }
       return true;
@@ -2140,10 +2373,11 @@ class LanternArsenal {
       const scale = id === 'thunder' ? 1 + visited.size * .1 : 1;
       this.world.hit(to, Math.round(damage * scale), id);
       visited.add(to);
-      if (visited.size === (id === 'thunder' ? 12 : maxBoltHits)) break;
       from = to;
+      if (visited.size === (id === 'thunder' ? 16 : this.levels.has('ray') ? 10 : maxBoltHits)) break;
       to = this.nearest(from, 144, visited);
     }
+    if (id === 'thunder') this.followUp(id, from);
     return true;
   }
 
@@ -2177,7 +2411,7 @@ class LanternArsenal {
         e.y += distance * Math.sin(angle);
       }
     }
-    if (touched || id === 'horn') this.effect(effect, center, radius);
+    if (touched || id === 'horn' || effect !== id || id === 'phoenix') this.effect(effect, center, radius, null, id);
     return touched;
   }
 }
@@ -2194,7 +2428,7 @@ const LanternAuto = (() => {
     const scores = cards.map(card => {
       if(card.tier!==undefined)return card.tier * 20 + priority.indexOf(card.id);
       if(card.evolves)return 7;
-      if(card.type==='weapon'&&card.level===2&&inventory.some(item=>item.id===card.partner))return 6;
+      if(card.type==='weapon'&&card.level>1&&inventory.some(item=>item.id===card.partner)&&inventory.some(item=>item.id===card.id && item.level===1))return 6;
       if(card.level>1)return 0;
       if(card.type==='weapon'){
         const pair=inventory.some(item=>item.type==='weapon'&&item.family===card.family&&item.id!==card.id);
@@ -2206,7 +2440,7 @@ const LanternAuto = (() => {
     const pick = cards[index];
     if(pick.tier===undefined){
       const reasons = {
-        7:'解锁'+pick.family+'进化招式',6:'推进'+pick.family+'双武器进化',
+        7:'解锁'+pick.family+(pick.ultimate?'终极进化':'共鸣招式'),6:'推进'+pick.family+'双武器共鸣',
         5:'集齐'+pick.family+'套装',4:'解锁首领招式',3:'解锁新武器',2:'获得新遗物',0:'强化已有装备'
       };
       return {index,reason:reasons[scores[index]]};
@@ -2222,6 +2456,285 @@ const LanternAuto = (() => {
   return { recommend };
 })();
 if (typeof module !== 'undefined') module.exports=LanternAuto;
+
+</script>
+<script>
+'use strict';
+
+const LanternTowers = (() => {
+  const CAPTURE_RADIUS=54, GUARD_RADIUS=138, CAPTURE_TIME=3, GUARD_TIME=12, HEALTH=150;
+  const types = [
+    {name:'雷塔', color:'#c1a3ff', kind:'bolt', interval:.75, power:2.2, rune:['  ###',' ### ','#####','  ## ',' ##  ']},
+    {name:'焰塔', color:'#ffad56', kind:'fire', interval:1.1, power:2.8, rune:['   # ','  ## ','# ###','#####',' ### ']},
+    {name:'霜塔', color:'#6eeaf2', kind:'frost', interval:1.3, power:1.9, rune:['# # #',' ### ','#####',' ### ','# # #']}
+  ];
+  const near = (a,b,r) => (a.x-b.x)**2 + (a.y-b.y)**2 <= r*r;
+
+  function ring(c,x,y,r,color,width,progress=1) {
+    c.beginPath();
+    c.arc(x,y,r,-Math.PI/2,Math.PI*(progress*2-.5));
+    c.strokeStyle=color;
+    c.lineWidth=width;
+    c.stroke();
+  }
+
+  function paintTower(c,t,objective) {
+    c.save();
+    c.translate(Math.round(t.x),Math.round(t.y));
+    const block=(x,y,w,h,color)=>{ c.fillStyle=color; c.fillRect(x,y,w,h); };
+    const tone=t.flash>0 ? '#ff7d77' : t.color;
+    if (objective) {
+      const r=t.hp ? GUARD_RADIUS : CAPTURE_RADIUS;
+      ring(c,0,0,r,t.color+'99',2);
+      c.fillStyle=t.color+(t.hp ? '0b' : '1c');
+      c.fill();
+      ring(c,0,0,r,'#fff3b2',4,t.hp ? t.guard/GUARD_TIME : t.charge/CAPTURE_TIME);
+    }
+    if (t.pulse>0) ring(c,0,0,GUARD_RADIUS*(1-t.pulse/.36),t.color,3);
+    block(-23,6,46,9,'#071126a6');
+    block(-19,2,38,9,'#111a36');
+    block(-16,4,32,4,'#53688d');
+    if (t.hp===0) {
+      block(-13,-3,8,9,'#7b778d');
+      block(3,-5,10,8,'#454969');
+      block(-8,-8,5,7,'#48466b');
+    } else {
+      // Stepped stonework, crenellations and an illuminated gate.
+      block(-12,-20,24,24,'#101935');
+      block(-9,-18,18,21,'#495d86');
+      block(-9,-18,5,20,'#839cc6');
+      block(5,-16,4,18,'#2a355f');
+      block(-17,-22,34,8,'#101935');
+      for (const x of [-15,-3,9]) block(x,-26,6,8,'#97aac9');
+      block(-14,-19,28,3,tone);
+      block(-5,-7,10,11,'#121d39');
+      block(-3,-10,6,5,'#121d39');
+      block(-2,-6,4,8,t.hp?tone:'#586783');
+      block(-15,0,5,4,'#7187b3');
+      block(10,0,5,4,'#41517b');
+      if (t.hp) ring(c,0,-37,12,t.color+'82',2);
+      for (let y=0;y<5;y++) for (let x=0;x<5;x++) {
+        if (t.rune[y][x]==='#') block(x*3-7,y*3-44,3,3,y===2?'#fffce3':tone);
+      }
+    }
+    c.restore();
+  }
+
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)');
+  function celebrate(c,burst,p) {
+    c.save();
+    c.translate(Math.round(burst.x-p.x),Math.round(burst.y-p.y)-28);
+    const progress = reduce.matches ? .45 : 1 - burst.life/.8;
+    c.globalAlpha=Math.min(1,burst.life*3);
+    ring(c,0,0,22+progress*52,'#ffcd6977',3);
+    c.fillStyle='#ffe98a';
+    for (let i=0; i<12; i++) {
+      const angle=(i+.5)*Math.PI/6, radius=24+progress*(i%2 ? 36 : 54);
+      const x=Math.round(radius*Math.cos(angle)), y=Math.round(radius*Math.sin(angle));
+      c.fillRect(x-1,y-5,2,10);
+      c.fillRect(x-4,y-1,8,2);
+    }
+    c.restore();
+  }
+
+  function paintShot(c,t) {
+    const {life,points}=t.shot;
+    c.save();
+    c.globalAlpha=Math.min(1,life*7);
+    for (const p of points) {
+      if (t.kind!=='frost') {
+        c.beginPath();
+        c.moveTo(t.x,t.y-37);
+        if (t.kind==='bolt') c.lineTo((p.x+t.x)/2+10,(p.y+t.y)/2-14);
+        c.lineTo(p.x,p.y);
+        c.strokeStyle=t.color; c.lineWidth=4; c.stroke();
+        c.strokeStyle='#fffacd'; c.lineWidth=1; c.stroke();
+      }
+      const radius=t.kind==='frost'?150:t.kind==='fire'?72:12;
+      ring(c,p.x,p.y,radius*(1-life*4),t.color,4);
+    }
+    c.restore();
+  }
+
+  return class Towers {
+    constructor(world) {
+      this.world = world;
+      this.target = null;
+      this.active = [];
+      this.captured = this.defended = this.lost = this.wait = 0;
+    }
+
+    get hint() {
+      const t = this.target;
+      if (!t) return '';
+      const inside = near(t,this.world.player,t.hp ? GUARD_RADIUS : CAPTURE_RADIUS);
+      if (t.hp) return (inside ? '守护' : '返回') + t.name + ' · 还需 ' + Math.ceil(GUARD_TIME-t.guard-1e-9) + ' 秒';
+      if (!inside) return '前往' + t.name + ' · 圈内累计 ' + CAPTURE_TIME + ' 秒';
+      return '占领' + t.name + ' · 还需 ' + (Math.ceil((CAPTURE_TIME-t.charge)*10-1e-9)/10).toFixed(1) + ' 秒';
+    }
+
+    place() {
+      const {player,beacons,pact} = this.world;
+      const sites = [...beacons,...this.active];
+      if (this.ruin) sites.push(this.ruin);
+      if (pact?.phase === 'idle') sites.push(pact);
+      const t = {...types[this.captured % types.length], charge:0, guard:0};
+      // Start on screen, then lead the player to a new patch of ground.
+      for (let i=0; i<24; i++) {
+        const angle = .67 + this.captured * 2.4 + i * Math.PI/6;
+        const d = (this.captured ? 238 : 170) + Math.floor(i/12) * 146;
+        t.x = player.x + Math.round(d*Math.cos(angle));
+        t.y = player.y + Math.round(d*Math.sin(angle));
+        if (!sites.some(site => near(site,t,130))) break;
+      }
+      this.target = t;
+    }
+
+    activate(t) {
+      const w = this.world;
+      if (this.active.length === 2) this.active.shift();
+      this.active.push(t);
+      this.captured++;
+      Object.assign(t,{charge:CAPTURE_TIME, hp:HEALTH, maxHp:HEALTH, shield:1.5, cooldown:.35, pulse:.36});
+      w.emit('tower',t.x,t.y,t.name);
+      for (const e of w.enemies) {
+        if (e.hp>0 && near(e,t,GUARD_RADIUS)) w.hit(e,w.damage*5,'tower');
+      }
+    }
+
+    finish(t) {
+      const w = this.world;
+      this.target = null;
+      this.wait = 2;
+      this.defended++;
+      this.burst = {x:t.x,y:t.y,life:.8};
+      t.guard = GUARD_TIME;
+      w.score += 300;
+      w.player.hp = Math.min(w.player.maxHp,w.player.hp+30);
+      w.emit('towerWin',t.x,t.y,t.name);
+    }
+
+    // Only ordinary melee mobs can change targets. Windups, ranged shots and bosses stay intact.
+    divert(e,dt,speed,playerDistance) {
+      if (!this.active.length || e.variant || e.kind >= 3 || e.hp <= 0) return false;
+      let tower, limit = Math.min(165,playerDistance+24)**2;
+      for (const t of this.active) {
+        const d2 = (e.x-t.x)**2 + (e.y-t.y)**2;
+        if (d2 <= limit) { tower = t; limit = d2; }
+      }
+      if (!tower) return false;
+      const d = Math.sqrt(limit), edge = e.r+14;
+      if (d > edge + .01) {
+        const step = Math.min(speed*dt,d-edge)/d;
+        e.x += (tower.x-e.x)*step;
+        e.y += (tower.y-e.y)*step;
+      } else if (tower.shield <= 1e-9) {
+        const ramp = Math.min(1,Math.max(0,((this.world.time || 0)-125)/(240-125)));
+        const damage = (e.kind === 2 ? 12 : 8) * (1 + .65*ramp);
+        tower.hp = Math.max(0,tower.hp-damage);
+        tower.shield = .45;
+        tower.flash = .16;
+        if (!tower.hp) {
+          this.active.splice(this.active.indexOf(tower),1);
+          if (tower === this.target) { this.target = null; this.wait = 2; }
+          this.ruin = tower;
+          this.lost++;
+          this.world.emit('towerDown',tower.x,tower.y,tower.name);
+        }
+      }
+      return true;
+    }
+
+    fire(t) {
+      const w = this.world;
+      const frost = t.kind==='frost', bolt = t.kind==='bolt';
+      const targets = w.enemies.filter(e=>e.hp>0 && near(e,t,frost?150:215));
+      if (!targets.length) { t.cooldown = .1; return; }
+      const distance = e=>(e.x-t.x)**2+(e.y-t.y)**2;
+      if (!frost) targets.sort((a,b)=>distance(a)-distance(b));
+      const center = frost ? t : targets[0];
+      const victims = bolt ? targets.slice(0,4) : frost ? targets :
+        w.enemies.filter(e=>e.hp>0 && near(e,center,72));
+      t.cooldown = t.interval;
+      t.shot = {life:.22, points:(bolt ? victims : [center]).map(({x,y})=>({x,y}))};
+      for (const e of victims) {
+        w.hit(e,Math.round(w.damage*t.power),'tower');
+        if (frost && e.kind<3 && e.hp>0) {
+          const angle = Math.atan2(e.y-t.y,e.x-t.x);
+          e.x += 46*Math.cos(angle);
+          e.y += 46*Math.sin(angle);
+        }
+      }
+    }
+
+    draw(c) {
+      if (this.ruin) paintTower(c,this.ruin,false);
+      if (this.target && !this.target.hp) paintTower(c,this.target,true);
+      for (const t of this.active) {
+        paintTower(c,t,t===this.target);
+        if (t.shot) paintShot(c,t);
+      }
+    }
+
+    // Labels are drawn above enemies, in the same centered frame as beacon arrows.
+    marker(c,w,h,arrow) {
+      const p=this.world.player;
+      const label=(t,text,color) => {
+        const x=Math.round(t.x-p.x), y=Math.round(t.y-p.y)-53;
+        if (Math.abs(x)>w/2+45 || Math.abs(y)>h/2+18) return;
+        c.strokeText(text,x,y);
+        c.fillStyle=color;
+        c.fillText(text,x,y);
+        if (t.hp) {
+          c.fillStyle='#111b36';
+          c.fillRect(x-28,y+3,56,7);
+          c.fillStyle=t.hp<=t.maxHp*.3?'#ff755e':'#96f8ad';
+          c.fillRect(x-26,y+5,Math.ceil(52*t.hp/t.maxHp),3);
+        }
+      };
+      if (!this.world.endless) return;
+      c.save();
+      c.font='bold 12px sans-serif';
+      c.textAlign='center';
+      c.strokeStyle='#0a172e';
+      c.lineWidth=3;
+      if (this.burst) celebrate(c,this.burst,p);
+      if (this.ruin) label(this.ruin,'已报废','#acb2c3');
+      for (const t of this.active) label(t,t.name+' '+Math.ceil(t.hp)+'/'+t.maxHp,t.color);
+      const t=this.target;
+      if (t) {
+        if (!t.hp) label(t,t.name+' '+Math.floor(t.charge*100/CAPTURE_TIME)+'%',t.color);
+        const dx=t.x-p.x, dy=t.y-p.y;
+        if (Math.abs(dx)>w/2-22 || dy<92-h/2 || dy>h/2-46) arrow(c,dx,dy,w,h,t.color,t.name);
+      }
+      c.restore();
+    }
+
+    step(dt) {
+      if (!this.world.endless) return;
+      if (this.burst && (this.burst.life -= dt) <= 0) this.burst = null;
+      for (const tower of this.active) {
+        if (tower.shot && (tower.shot.life -= dt) <= 0) tower.shot = null;
+        if ((tower.cooldown -= dt) <= 1e-9) this.fire(tower);
+        tower.shield -= dt;
+        tower.pulse -= dt;
+        tower.flash = Math.max(0,(tower.flash || 0)-dt);
+      }
+      if (!this.target && (this.wait -= dt) <= 1e-9) this.place();
+      const t = this.target;
+      if (!t) return;
+      if (t.hp) {
+        if (near(t,this.world.player,GUARD_RADIUS)) t.guard += dt;
+        if (t.guard >= GUARD_TIME-1e-9) this.finish(t);
+      } else {
+        if (near(t,this.world.player,CAPTURE_RADIUS)) t.charge += dt;
+        if (t.charge >= CAPTURE_TIME-1e-9) this.activate(t);
+      }
+    }
+  };
+})();
+if (typeof window !== 'undefined') window.LanternTowers = LanternTowers;
+if (typeof module !== 'undefined') module.exports = LanternTowers;
 
 </script>
 <script>
@@ -2246,6 +2759,8 @@ class LanternWorld {
     this.enemies = [];
     this.shots = [];
     this.gems = [];
+    this.packs = [];
+    this.nextPackAt = this.packsUsed = 0;
     this.xp = 0;
     this.level = 1;
     this.need = 90;
@@ -2272,7 +2787,7 @@ class LanternWorld {
     this.storm = null;
     this.camp = { x: 0, y: 0, elapsed: 0, strikes: 0 };
     this.beacons = [
-      { x: 280, y: -82, progress: 0, aura: 'ward', label: '减伤 35%' },
+      { x: 280, y: -82, progress: 0, aura: 'ward', label: '减伤 20%' },
       { x: -244, y: -226, progress: 0, aura: 'haste', label: '攻速 +35%' },
       { x: -70, y: 358, progress: 0, aura: 'heal', label: '每秒回血 4' }
     ];
@@ -2284,6 +2799,8 @@ class LanternWorld {
     const Arsenal = typeof window === 'undefined' ? require('./arsenal.js') : window.LanternArsenal;
     this.bosses = new Bosses(this);
     this.arsenal = new Arsenal(this);
+    const Towers = typeof window === 'undefined' ? require('./towers.js') : window.LanternTowers;
+    this.towers = new Towers(this);
   }
 
   spawn(distance, a = this.random() * 2 * Math.PI) {
@@ -2389,6 +2906,11 @@ class LanternWorld {
     const boss = e.kind >= 3;
     this.score += boss ? 300 : [10, 14, 25][e.kind];
     this.dropGem(e.x, e.y, boss ? 6 : e.kind === 2 ? 2 : 1, boss);
+    if (boss || (this.time >= this.nextPackAt && this.random() < .015)) {
+      if (this.packs.length >= 4) this.packs.shift();
+      this.packs.push({x:e.x, y:e.y, expires:this.time+14});
+      this.nextPackAt = this.time+4;
+    }
     this.emit('kill', e.x, e.y);
   }
 
@@ -2467,6 +2989,17 @@ class LanternWorld {
 
   collect(dt) {
     const p = this.player;
+    // Leave supplies on the ground for a deliberate detour. XP magnetism doesn't move them.
+    for (let i=this.packs.length-1;i>=0;i--) {
+      const pack=this.packs[i];
+      if (pack.expires<=this.time) { this.packs.splice(i,1); continue; }
+      if (p.hp>=p.maxHp || (p.x-pack.x)**2+(p.y-pack.y)**2>30**2) continue;
+      const hp = Math.min(p.maxHp - p.hp, Math.ceil(p.maxHp*.12));
+      p.hp+=hp;
+      this.packsUsed++;
+      this.packs.splice(i,1);
+      this.emit('heal',p.x,p.y,hp);
+    }
     this.gems = this.gems.filter(g => {
       const d = Math.hypot(p.x - g.x, p.y - g.y);
       if (!g.attracted && d > this.magnet) return d < 690;
@@ -2498,7 +3031,7 @@ class LanternWorld {
   pactWeapons() {
     const a = this.arsenal;
     return a.catalog().filter(c => c.type === 'weapon' && (a.levels.get(c.id) || 0) < c.maxLevel)
-      .map(c => a.card(c.id, (a.levels.get(c.id) || 0) + 1));
+      .map(c => a.card(c.id, a.nextLevel(c.id)));
   }
 
   updatePact(dt) {
@@ -2534,9 +3067,13 @@ class LanternWorld {
     if (loot) (this.pendingLoot ??= []).push(this.bosses.lastKind);
     if (this.pact.phase === 'active') return;
     if (this.pact.phase === 'reward') {
-      this.status = 'pact';
       this.choices = this.pactWeapons();
-      return;
+      if (this.choices.length) { this.status = 'pact'; return; }
+      // Automatic mastery may have finished the final weapon while the pact was active.
+      this.pact.phase = 'spent';
+      this.player.maxHp += 30;
+      this.player.hp += 30;
+      this.emit('pactLife',this.player.x,this.player.y);
     }
     if (this.pendingLoot) {
       if (!won && this.time + 1e-8 < this.nextLootAt) return;
@@ -2574,8 +3111,8 @@ class LanternWorld {
       ['rate', '星火', [25, 35, 46], n => '射击间隔缩短 ' + n + '%'],
       ['crit', '破晓', [17, 26, 39], n => '双倍暴击率 +' + n + '%'],
       ['pierce', '贯星', [2, 3, 5], n => '火种穿透 +' + n + ' 个敌人'],
-      ['armor', '岩甲', [14, 22, 32], n => '受到伤害降低 ' + n + '%'],
-      ['regen', '春雨', [2, 3, 5], n => '每秒回复 ' + n + ' 点生命'],
+      ['armor', '岩甲', [14, 22, 32], n => '护甲 +' + n + ' 点，减伤随护甲递增'],
+      ['regen', '春雨', [3, 4, 6], n => '每秒回复 ' + n + ' 点生命'],
       ['exp', '拾慧', [32, 50, 75], n => '经验获得 +' + n + '%'],
       ['haste', '护灯', [15, 23, 32], n => '自动护灯冷却缩短 ' + n + '%']
     ].filter(([id]) => {
@@ -2585,8 +3122,7 @@ class LanternWorld {
       if (id === 'rate') return this.interval >= 0.15;
       if (id === 'crit') return this.crit <= 61;
       if (id === 'pierce') return this.pierce <= 3;
-      if (id === 'armor') return this.armor <= 28;
-      if (id === 'regen') return this.regen <= 2;
+      if (id === 'regen') return this.regen <= 3;
       if (id === 'haste') return this.haste <= 33;
       if (id === 'exp') return this.exp <= 120;
       return true;
@@ -2642,6 +3178,7 @@ class LanternWorld {
     if (this.status !== 'win') return;
     this.endless = true;
     this.status = 'playing';
+    this.towers.step(0);
   }
 
   updateStorm(dt) {
@@ -2670,11 +3207,20 @@ class LanternWorld {
     }
   }
 
+  // 50 armour halves the distance to 50% reduction. The ward mitigates a fifth of the remainder.
+  reduction(armor = this.armor, ward = this.activeBeacon?.aura === 'ward') {
+    const base = .5 * armor / (armor + 50);
+    return ward ? base + .2 * (1 - base) : base;
+  }
+
+  get regenPerSecond() {
+    return this.regen + (this.activeBeacon?.aura === 'heal' ? 4 : 0);
+  }
+
   hurtPlayer(amount, piercing = false) {
     const p = this.player;
     if (this.status !== 'playing' || (!piercing && p.inv > 0)) return;
-    amount *= 1 - this.armor / 100;
-    if (this.activeBeacon?.aura === 'ward') amount *= .65;
+    amount *= 1 - this.reduction();
     if (this.arsenal.absorb(amount)) return;
     const before = p.hp;
     p.hp = Math.max(0, p.hp - amount);
@@ -2701,15 +3247,16 @@ class LanternWorld {
     this.updatePact(dt);
     this.#guard(dx * speed, dy * speed);
     const aura = this.activeBeacon?.aura;
-    const regen = this.regen + (aura === 'heal' ? 4 : 0);
+    const regen = this.regenPerSecond;
     if (regen) p.hp = Math.min(p.maxHp, p.hp + regen * dt);
     this.reinforce(dt);
+    this.towers.step(dt);
     for (const e of this.enemies) {
       e.flash = Math.max(0, e.flash - dt);
-      if (e.kind >= 3) continue;
+      if (e.kind >= 3 || e.hp <= 0) continue;
       const dist = Math.max(1, Math.hypot(p.x - e.x, p.y - e.y));
       const speed = [54, 105, 44][e.kind] + Math.min(108, this.time * 0.62);
-      this.bosses.moveMob(e, dt, speed, dist);
+      if (!this.towers.divert(e, dt, speed, dist)) this.bosses.moveMob(e, dt, speed, dist);
       if (dist <= e.r + 10) this.hurtPlayer([4, 3, 7][e.kind] + Math.floor((this.time / 30) ** 2 + this.pressure ** 2 * 4));
       if (this.status === 'lose') return;
     }
@@ -2958,8 +3505,31 @@ const LanternField = (() => {
       label(c,text,x*r+dx,y*r+(dx?5:y<0?23:-13),color);
     }
   }
+  const medkit=sprite([
+    '   #####   ',
+    '   #www#   ',
+    '###########',
+    '#lllllllll#',
+    '#lggwwgggg#',
+    '#lggwwgggg#',
+    '#lwwwwwwgg#',
+    '#lwwwwwwgg#',
+    '#lggwwgggg#',
+    '#lggwwgggg#',
+    '#ddddddddd#',
+    '###########'
+  ],{'#':'#082237',g:'#129267',l:'#64f9aa',d:'#076251',w:'#fcffdf'});
+  function drawPack(c,pack,t){
+    const x=Math.round(pack.x),y=Math.round(pack.y);
+    const offset=reduce.matches?0:Math.round(2*Math.sin(4*t+x));
+    c.save();
+    if(pack.expires-t<2.5&&!reduce.matches)c.globalAlpha=.74+.24*Math.sin(9*t);
+    glow(c,x,y,24,'#51ff9a8a');
+    c.drawImage(medkit,x-11,y-16+offset,22,24);
+    c.restore();
+  }
   function drawEffect(c,e){
-    if(typeof LanternWeapons!=='undefined'&&LanternWeapons.drawEffect?.(c,e))return;
+    if(typeof LanternWeapons!=='undefined'&&LanternWeapons.drawEffect?.(c,e,reduce.matches))return;
     const tint={arc:'#ffe597',bolt:'#ccafff',ray:'#ff8c74',ward:'#ffe693',meteor:'#ff7537',frost:'#77e9ff'}[e.kind]||'#ffdd85';
     c.save();
     c.globalAlpha=Math.min(1,e.life*2);
@@ -3024,7 +3594,10 @@ const LanternField = (() => {
     const active=world.activeBeacon;
     for(const b of world.beacons)if(visible(b,75))lantern(c,b,t,!!world.endless,active===b);
     if(world.pact&&window.LanternPact)window.LanternPact.draw(c,world,t);
+    world.towers?.draw(c);
     for(const g of world.gems)if(visible(g,14))gem(c,g,p);
+    // Leave hostile warnings and enemy silhouettes on top of friendly bursts.
+    for(const f of world.arsenal.effects)if(f.x2!=null||visible(f,f.r+175))drawEffect(c,f);
     for(const pool of bosses.pools||[])if(visible(pool,60))venom(c,pool,t);
     for(const area of bosses.warnings){
       if(area.poison){venom(c,area,t);continue;}
@@ -3046,13 +3619,18 @@ const LanternField = (() => {
         rect(c,colors[e.kind],e.x-e.r,y-5,2*e.r*e.hp/e.maxHp,2);
       }
     }
+    const ranks=world.arsenal.levels;
+    const fireStage=ranks?.has('meteor')?1+(ranks.get('phoenix')||0):0;
     for(const s of world.shots){
-      if(!visible(s,16))continue;
+      if(!visible(s,28))continue;
+      if(typeof LanternWeapons!=='undefined'&&LanternWeapons.drawShot){
+        LanternWeapons.drawShot(c,s,fireStage);
+        continue;
+      }
       rect(c,'#e57733',s.x-3-s.vx*.01,s.y-3-s.vy*.01,6,6);
       rect(c,'#fff7ac',s.x-3,s.y-3,7,7);
       glow(c,s.x,s.y,14,'#ff921c94');
     }
-    for(const f of world.arsenal.effects)drawEffect(c,f);
     for(const f of effects){
       if(f.kind==='hurt'&&!(f.amount>0))continue;
       if(!visible(f,f.r+4))continue;
@@ -3066,6 +3644,7 @@ const LanternField = (() => {
       }
     }
     c.globalAlpha=1;
+    for(const pack of world.packs||[])if(visible(pack,24))drawPack(c,pack,t);
     if(world.storm&&visible(world.storm,80))stormWarning(c,world.storm);
     rect(c,'#081728ac',p.x-13,p.y+10,26,6);
     glow(c,p.x,p.y,80,'#ffab2726');
@@ -3073,6 +3652,10 @@ const LanternField = (() => {
     if(age<.23)damagedHero(c,p,t,moving,1-age/.23);
     else hero(c,p.x,p.y+15,1.35,t,p.face,moving);
     for(const b of bosses.bullets)if(visible(b,24))projectile(c,b);
+    const heal=effects.find(f=>f.kind==='heal'&&t-f.at<f.duration);
+    if(heal){
+      label(c,'+'+Number(heal.amount.toFixed(1)),heal.x-22,heal.y-34-(reduce.matches?0:32*(t-heal.at)),'#80ffac',18);
+    }
     if(hit){
       const life=age/hit.duration;
       c.globalAlpha=Math.min(1,(1-life)*3);
@@ -3088,6 +3671,7 @@ const LanternField = (() => {
         marker(c,b.x-p.x,b.y-p.y,w,h,color,short);
       }
     }
+    world.towers?.marker(c,w,h,marker);
     const boss=bosses.active;
     if(boss)marker(c,boss.x-p.x,boss.y-p.y,w,h,'#ff6786');
     c.restore();
@@ -3322,13 +3906,13 @@ window.LanternPact = {
   menu(list,w,icon,choose){
     list.replaceChildren();
     const note=document.createElement('p');
-    note.textContent='任选一件立即装备或升级，同系双满级自动进化。';
+    note.textContent='任选一件。新武器从 1 级开始，重复选择升 2 级，最高 10 级。';
     list.append(note);
     w.choices.forEach((card,i)=>{
       const b=document.createElement('button');
       const name=document.createElement('b'), desc=document.createElement('small');
-      name.textContent=(i+1)+'　'+card.title+' · '+card.tag;
-      desc.textContent=card.desc;
+      name.textContent=(i+1)+'　'+card.title+' · '+card.family;
+      desc.textContent=card.tag+'　'+card.desc;
       b.append(icon(card),name,desc);
       b.title=card.details.join('\n');
       b.onclick=()=>{if(w.choices[i]===card)choose(i)};
@@ -3354,7 +3938,7 @@ const LanternInspector = (() => {
     magnet: ['拾取半径', '', '扩大吸取青晶的范围，搭配拾慧能更快积累经验。'],
     pierce: ['额外穿透', '', '对所有火种生效。主弹自带 1 次穿透，密集怪潮中收益更高。'],
     crit: ['暴击率', '%', '命中时有概率造成双倍伤害，配合多枚火种或范围攻击。'],
-    armor: ['减伤', '%', '直接降低所受伤害，在减伤灯塔内还能进一步降低伤害。'],
+    armor: ['护甲', '', '每点护甲的减伤收益逐渐降低。50 点减伤 25%，100 点减伤 33.3%，单靠护甲最高接近 50%。蓝塔再吸收剩余伤害的 20%，合计最高接近 60%。'],
     regen: ['每秒回血', '', '持续回复生命，最多回到当前生命上限。'],
     health: ['生命', '', '先回复 20 点，再提高生命上限并额外回复，最多回满。'],
     rate: ['射击间隔', '', '缩短火种两轮射击的间隔，不影响其他武器的冷却。'],
@@ -3373,13 +3957,15 @@ const LanternInspector = (() => {
       if (owned && card.damage) change = '单次伤害 ' + owned.damage + ' → ' + card.damage;
       else if (id === 'spark') change = '每次附伤 ' + (owned?.bonus || 0) + ' → ' + card.bonus;
       else if (card.bonus) change = '增伤 ' + (owned?.bonus || 0) + '% → ' + card.bonus + '%';
-      else if (partner) change = '与' + partner.title + '配对 · 双方增伤 35%';
+      else if (partner) change = '与' + partner.title + '配对 · 双方增伤 65%';
       return {change, details:card.details || [card.desc]};
     }
     if (!label || !gain) return {change:'', details:[card.desc]};
     const p = w.player;
     let change = label + ' ';
-    if (id === 'health') {
+    if (id === 'armor') {
+      change=(w.activeBeacon?.aura==='ward'?'含蓝塔':'当前')+'减伤 '+percent(w.reduction())+' → '+percent(w.reduction(w.armor+gain));
+    } else if (id === 'health') {
       const max = p.maxHp + gain;
       const hp = Math.min(max, Math.min(p.maxHp, p.hp + 20) + gain + 15);
       change += Math.ceil(p.hp) + '/' + p.maxHp + ' → ' + Math.ceil(hp) + '/' + max;
@@ -3395,9 +3981,11 @@ const LanternInspector = (() => {
     return {change, details:[card.desc, tip]};
   }
 
+  const percent = fraction => Math.round(fraction*1000)/10+'%';
   function damageReport(w) {
     const cards = new Map(w.arsenal.inventory().map(card => [card.id, card.title]));
     cards.set('guard', '自动护灯');
+    cards.set('tower','魔法塔');
     const entries = [...(w.damageBySource || [])].filter(([,value]) => value > 0).sort((a,b) => b[1] - a[1]);
     const total = entries.reduce((sum,[,value]) => sum + value, 0);
     const perSecond = value => w.time > 0 ? value / w.time : 0;
@@ -3447,7 +4035,7 @@ const LanternInspector = (() => {
   function gallery(root, cards, icon) {
     const groups = [
       ['武器 · 点按查看详情', card => card.type === 'weapon'],
-      ['进化 · 两件同系武器满级', card => card.type === 'evolution'],
+      ['联动 · 双 2 级共鸣，双 10 级进化', card => card.type === 'evolution'],
       ['首领专属', card => card.source],
       ['通用遗物', card => card.type === 'relic' && !card.source]
     ];
@@ -3493,7 +4081,10 @@ const LanternInspector = (() => {
 
   function talentGroup(w, tiers) {
     const talents = group('祝福天赋 · ' + w.upgrades.length);
-    talents.append(el('small','火力 ' + w.damage + '　主弹 ' + w.multi + '　暴击 ' + w.crit + '%　护甲 ' + w.armor + '%'));
+    talents.append(el('small','火力 ' + w.damage + '　主弹 ' + w.multi + '　暴击 ' + w.crit + '%　护甲 ' + w.armor+' 点'));
+    talents.append(el('p','实际减伤 '+percent(w.reduction())+(w.activeBeacon?.aura==='ward'?'（含蓝塔）':'')+
+      '　每秒回血 '+w.regenPerSecond+'　拾取血包 '+w.packsUsed+' 个'));
+    if(w.endless)talents.append(el('p','魔法塔　占领 '+w.towers.captured+'　守成 '+w.towers.defended+'　损毁 '+w.towers.lost));
     if (!w.upgrades.length) talents.append(el('p','尚未选择祝福'));
     for (const card of w.upgrades) {
       const line = el('p');
@@ -3507,17 +4098,19 @@ const LanternInspector = (() => {
 
   function linkGroup(arsenal, inventory) {
     const links = group('武器配对与进化');
-    links.append(el('small','配对后双方伤害 +35%，均升至 Lv.2 后自动追加进化招式。'));
+    links.append(el('small','武器上限 10 级。每 14 秒已装备武器升 1 级，重复选择升 2 级。配对增伤 65%，两件都到 2 级共鸣，两件都到 10 级终极进化。'));
     const levels = arsenal.levels;
-    const rank = id => levels.has(id) ? ' Lv.' + levels.get(id) : ' 未获得';
+    const rank = id => levels.has(id) ? ' ' + levels.get(id) + ' 级' : ' 未获得';
     const shown = new Set();
     for (const card of inventory) {
       if (!card.evolution || shown.has(card.evolution)) continue;
       shown.add(card.evolution);
       const partner = arsenal.card(card.partner);
       const target = arsenal.card(card.evolution);
-      const line = el('p',card.title + rank(card.id) + ' ＋ ' + partner.title + rank(partner.id));
-      line.append(el('b',' → ' + target.title + (levels.has(target.id) ? ' · 已激活' : '')));
+      const line = el('p',card.family+' · '+(levels.has(card.partner)?'已集齐两件':'缺一件'));
+      line.append(el('small',card.title + rank(card.id) + ' ＋ ' + partner.title + rank(partner.id)));
+      const progress=levels.get(target.id);
+      line.append(el('b',target.title+(progress===2?' · 终极进化':progress?' · 已激活共鸣':' · 待共鸣')));
       links.append(line);
     }
     return links;
@@ -3597,7 +4190,10 @@ if (typeof module !== 'undefined') module.exports = LanternInspector;
 
 const LanternRank = (() => {
   const endpoint = 'https://lantern-trail-night.barrynyx.chatgpt.site/api/scores';
+  const relay = '';
+  const snapshotKey='lantern.board.snapshot', pendingKey='lantern.board.pending';
   const runs = new WeakMap();
+  const validName = name=>/^[\p{Script=Han}A-Za-z0-9_-]{1,12}$/u.test(name);
   const format = n => n.toLocaleString('zh-CN');
   const mode = value => value === 'endless' ? '无尽' : '普通';
   const clock = n => String(Math.floor(n/60)).padStart(2,'0') + ':' + String(n%60).padStart(2,'0');
@@ -3613,13 +4209,49 @@ const LanternRank = (() => {
   const validRow = r => typeof r?.name === 'string' && ['normal','endless'].includes(r.mode)
     && [r.score,r.kills,r.seconds,r.level].every(n => Number.isSafeInteger(n) && n >= 0);
 
+  function saved(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  function save(key,value) {
+    try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; }
+  }
+  function pending() {
+    const list=saved(pendingKey);
+    if(!Array.isArray(list))return [];
+    return list.filter(r=>validRow(r)&&validName(r.name)&&typeof r.runId==='string'&&
+      /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(r.runId))
+      .slice(0,5).map(({score,kills,seconds,level,mode,name,runId})=>({score,kills,seconds,level,mode,name,runId}));
+  }
+  function removePending(r) {
+    return save(pendingKey,pending().filter(p=>p.runId!==r.runId || p.score>r.score));
+  }
   async function request(controller, payload) {
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const routes=relay?[endpoint,relay]:[endpoint];
+    if(location.origin==='https://ryanzzzzq.github.io')routes.reverse();
+    for (const url of routes) {
+      if(controller.signal.aborted)throw Error('Cancelled');
+      try {
+        const data=await send(url,controller.signal,payload);
+        if(controller.signal.aborted)throw Error('Cancelled');
+        save(snapshotKey,{updated:Date.now(),rows:data.rows});
+        if(payload)removePending(payload);
+        return data;
+      } catch(error) {
+        // A validation failure or rate limit is final. Both routes share the exact run ID.
+        if(controller.signal.aborted || [400,409,413,415,429].includes(error) || url===routes.at(-1))throw error;
+      }
+    }
+  }
+  async function send(url,signal,payload) {
+    const attempt=new AbortController();
+    const cancel=()=>attempt.abort();
+    signal.addEventListener('abort',cancel,{once:true});
+    const timeout=setTimeout(cancel,6500);
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(url, {
         method:payload ? 'POST' : 'GET', credentials:'omit', referrerPolicy:payload?'strict-origin':'no-referrer', cache:'no-store',
         ...(payload && {headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)}),
-        redirect:'error', signal:controller.signal
+        redirect:'error', signal:attempt.signal
       });
       if (!response.ok) throw response.status;
       const data = await response.json();
@@ -3630,6 +4262,7 @@ const LanternRank = (() => {
       return data;
     } finally {
       clearTimeout(timeout);
+      signal.removeEventListener('abort',cancel);
     }
   }
 
@@ -3659,7 +4292,8 @@ const LanternRank = (() => {
       return;
     }
     const form = el('form');
-    const note = el('p','确认后，昵称、积分、击杀、时长、等级和模式会公开。另发送随机局号用于去重，不公开局号。');
+    const note = el('p','确认后，昵称、积分、击杀、时长、等级和模式会公开。随机局号仅用于去重。'+
+      (relay?'请求可能经 Netlify 转发。':'')+'上传失败时本机保留最近 5 条待补交成绩。');
     const controls = el('div','','rank-controls');
     const input = el('input');
     input.setAttribute('aria-label','公开昵称');
@@ -3701,6 +4335,7 @@ const LanternRank = (() => {
           429: '榜单繁忙，请稍后再提交。'
         };
         message.textContent = errors[error] || '未能确认上传结果，请稍后重试。';
+        if(run.queued)message.textContent+=' 已保存在本机，也可在标题页的全球榜补交。';
         send.textContent = '重试上传';
       }
     }
@@ -3711,19 +4346,54 @@ const LanternRank = (() => {
       if (!document.getElementById('rankDialog').open || !form.isConnected ||
           run.pending || form.hidden || run.score >= stats.score) return;
       const name = run.name || input.value;
-      if (!/^[\p{Script=Han}A-Za-z0-9_-]{1,12}$/u.test(name)) {
+      if (!validName(name)) {
         message.textContent = '请输入 1–12 个汉字、英文字母、数字、下划线或短横线，不含空格。';
         input.focus();
         return;
       }
       run.id ??= crypto.randomUUID();
       run.draft = name;
-      run.pending = request(new AbortController(), { ...stats, name, runId:run.id })
+      const payload={ ...stats, name, runId:run.id };
+      run.queued=false;
+      run.pending = request(new AbortController(),payload)
         .then(data => { run.name = name; run.score = stats.score; return data; })
+        .catch(error=>{
+          if(![400,409,413,415].includes(error)) {
+            const queue=pending().filter(p=>p.runId!==run.id);
+            run.queued=save(pendingKey,[payload,...queue].slice(0,5));
+          }
+          throw error;
+        })
         .finally(() => { run.pending = null; });
       syncForm();
       return observe(run.pending);
     };
+  }
+
+  function restore(box,onSuccess) {
+    for(const item of pending()){
+      const group=el('div','','rank-pending');
+      const status=el('p',item.name+' · '+format(item.score)+' 分 · 待补交');
+      const retry=el('button','补交成绩'), clear=el('button','放弃');
+      clear.onclick=()=>{
+        if(removePending(item))group.replaceChildren();
+        else status.textContent='无法修改本机记录，请检查浏览器存储权限。';
+      };
+      retry.onclick=async()=>{
+        if(retry.disabled || !document.getElementById('rankDialog').open || !retry.isConnected)return;
+        retry.disabled=clear.disabled=true;
+        try {
+          const data=await request(new AbortController(),item);
+          group.replaceChildren(el('p',data.rank?'补交成功 · 全球第 '+data.rank+' 名':'已补交，暂未进榜'));
+          onSuccess(data);
+        } catch(e){
+          status.textContent=item.name+' · '+format(item.score)+' 分 · '+(e===409?'已存在更新成绩':'仍未成功，可稍后再试');
+          retry.disabled=clear.disabled=false;
+        }
+      };
+      group.append(status,retry,clear);
+      box.append(group);
+    }
   }
 
   async function open(world) {
@@ -3748,14 +4418,14 @@ const LanternRank = (() => {
       return;
     }
     let read;
-    if (world && ['win','lose'].includes(world.status)) {
-      submission(world,box,data => {
-        read?.abort();
-        read = null;
-        status.replaceChildren();
-        render(list,data.rows);
-      });
-    }
+    const onSuccess=data=>{
+      read?.abort();
+      read=null;
+      status.replaceChildren();
+      render(list,data.rows);
+    };
+    if (world && ['win','lose'].includes(world.status))submission(world,box,onSuccess);
+    else restore(box,onSuccess);
     async function refresh() {
       const controller = read = new AbortController();
       status.replaceChildren(el('span','正在读取全球榜…'));
@@ -3766,7 +4436,12 @@ const LanternRank = (() => {
         render(list,data.rows);
       } catch (error) {
         if (controller !== read || !dialog.open) return;
-        const message = error === 429 ? '访问较多，请稍后重试。' : '暂时无法连接全球榜，仍可在本机游玩。';
+        let message = error === 429 ? '访问较多，请稍后重试。' : '暂时无法连接全球榜，仍可在本机游玩。';
+        const copy=saved(snapshotKey);
+        if(Number.isFinite(copy?.updated) && Array.isArray(copy.rows)&&copy.rows.every(validRow)){
+          message+=' 显示缓存，上次更新于 '+new Date(copy.updated).toLocaleString('zh-CN')+'。';
+          render(list,copy.rows);
+        }
         const retry = el('button','重试');
         retry.onclick = refresh;
         status.replaceChildren(el('span',message),retry);
@@ -3928,13 +4603,18 @@ const LanternRank = (() => {
     $('notice').textContent=text;
     noticeUntil=world.time+seconds;
   }
-  const cues={boss:'dash',bossDown:'level',evolve:'beacon',pact:'level'};
+  const cues={boss:'dash',bossDown:'level',evolve:'beacon',pact:'level',tower:'beacon',towerWin:'level',heal:'pickup'};
   let evolution='';
-  const particles={kill:['#f4b1ff',22],hit:['#ffe877',10],hurt:['#ff6e68',40],dash:['#92ffe1',85],beacon:['#ffdc77',90],bossDown:['#ff9038',105],strike:['#d6b4ff',50]};
+  const particles={kill:['#f4b1ff',22],hit:['#ffe877',10],hurt:['#ff6e68',40],heal:['#75ffb1',36],dash:['#92ffe1',85],beacon:['#ffdc77',90],bossDown:['#ff9038',105],strike:['#d6b4ff',50]};
   function emit(name,x,y,amount){
     audio.play(cues[name]||name);
-    if(name==='evolve')evolution=amount;
+    if(name==='evolve'){evolution=amount;waveUntil=0;hint(amount,3);waveUntil=noticeUntil}
+    if(name==='mastery')hint('武器精通 · 未满级武器升 1 级',1.6);
+    if(name==='tower')hint(amount+'已参战 · 在附近守满 12 秒',2.4);
+    if(name==='towerWin')hint('守住'+amount+' · +300 分，回复 30 生命',2.4);
+    if(name==='towerDown')hint(amount+'损毁 · 已停止攻击');
     if(name==='pact'){waveUntil=0;hint('借火契约 · 撑过围攻，自选武器',2.5)}
+    if(name==='pactLife'){waveUntil=0;hint('借火成功 · 武器已全满，生命上限和当前生命 +30',3)}
     if(name==='altar')hint('右下方出现新的借火祭坛',3);
     if(name==='wave'){
       hint('怪潮来袭！',1.4);
@@ -3946,6 +4626,7 @@ const LanternRank = (() => {
     const fx=particles[name];
     if(fx){
       const effect={kind:name,x,y,at:world.time,color:fx[0],r:fx[1],duration:fx[1]>50?.44:.2};
+      if(name==='heal'){effect.amount=amount;effect.duration=.72}
       if(name==='hurt'){
         effect.amount=amount;
         effect.duration=.65;
@@ -4007,7 +4688,7 @@ const LanternRank = (() => {
     if(world.status==='lose')return start();
     if(world.status==='win'){
       world.continueRun();
-      hint('灯塔已觉醒，进入彩色光圈获得加成',4);
+      hint('无尽守塔 · 跟随箭头占领魔法塔',4);
     }
     dismiss();
   };
@@ -4058,7 +4739,7 @@ const LanternRank = (() => {
     world.choose(i);
     dismiss();
     waveUntil=0;
-    hint(evolution?'联动进化 · '+evolution:chosen.title+' · '+chosen.desc,evolution?3:2);
+    hint(evolution||chosen.title+' · '+chosen.desc,evolution?3:2);
     checkStatus();
   }
   function checkStatus(){
@@ -4081,6 +4762,7 @@ const LanternRank = (() => {
       text='停留 '+(Math.ceil((1.5-world.pact.charge)*10)/10).toFixed(1)+' 秒接约 · 移出取消';tone='pact';
     }else if(endless){
       if(activeBeacon){text='灯塔 · '+activeBeacon.label;tone=activeBeacon.aura}
+      else if(world.towers?.hint){text=world.towers.hint;tone='tower'}
     }else{
       if(chargeRemaining)text='点灯还需 '+(Math.ceil(chargeRemaining*10)/10).toFixed(1)+' 秒 · 圈内可移动';
       else if(count===0)text='跟随金箭头，在圈内累计停留 6 秒';
@@ -4104,7 +4786,7 @@ const LanternRank = (() => {
     $('xp').classList.toggle('ready',banked>0);
     $('xpBank').textContent=banked?'已攒 '+banked:Math.floor(progress)+'/'+target;
     $('level').textContent='Lv.'+world.level;
-    $('goal').textContent=world.endless?'无尽　首领 '+world.bosses.defeated:'灯塔 '+count+'/3　首领 '+Math.min(3,world.bosses.defeated)+'/3';
+    $('goal').textContent=world.endless?'无尽　守成 '+(world.towers?.defended||0)+'　首领 '+world.bosses.defeated:'灯塔 '+count+'/3　首领 '+Math.min(3,world.bosses.defeated)+'/3';
     $('score').textContent=world.score+' 分';
     const seconds=Math.floor(world.time);
     $('runTime').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
